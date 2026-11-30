@@ -89,6 +89,14 @@ jobs:
           APP=$(find build/Build/Products -maxdepth 2 -name 'NoorIslam.app' | head -1)
           test -n "$APP"
           rm -rf Payload && mkdir Payload && cp -R "$APP" Payload/
+          APPDIR="Payload/$(basename "$APP")"
+          # ضمان وجود محتوى الويب داخل التطبيق (المسار اللي بيدوّر عليه Bridge.swift)
+          if [ ! -f "$APPDIR/web/index.html" ] && [ ! -f "$APPDIR/index.html" ]; then
+            echo "web folder missing from app, copying manually"
+            cp -R ../web "$APPDIR/web"
+          fi
+          test -f "$APPDIR/web/index.html" || test -f "$APPDIR/index.html"
+          ls -la "$APPDIR"
           zip -qry Noor-Islam-iOS-unsigned.ipa Payload
           ls -la Noor-Islam-iOS-unsigned.ipa
       - uses: actions/upload-artifact@v4
