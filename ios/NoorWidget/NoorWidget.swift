@@ -15,12 +15,24 @@ struct Provider: TimelineProvider {
     func getTimeline(in context: Context, completion: @escaping (Timeline<PrayerEntry>) -> Void) {
         let items = SharedStore.upcoming()
         var entries = [entry(at: Date())]
-        for it in items.prefix(8) { entries.append(entry(at: it.date.addingTimeInterval(1))) }   // يتبدّل عند كل موعد
+        for it in items.prefix(8) { entries.append(entry(at: it.date.addingTimeInterval(1))) }
         completion(Timeline(entries: entries, policy: .after(Date().addingTimeInterval(30 * 60))))
     }
     private func entry(at d: Date) -> PrayerEntry {
         let up = SharedStore.upcoming(after: d)
         return PrayerEntry(date: d, next: up.first, following: Array(up.dropFirst().prefix(3)))
+    }
+}
+
+extension View {
+    @ViewBuilder
+    func noorWidgetBackground() -> some View {
+        let bg = Color(red: 0.008, green: 0.173, blue: 0.133)
+        if #available(iOS 17.0, macOS 14.0, *) {
+            self.containerBackground(bg, for: .widget)
+        } else {
+            self.background(bg)
+        }
     }
 }
 
@@ -47,7 +59,7 @@ struct NoorWidgetView: View {
         }
         .environment(\.layoutDirection, .rightToLeft)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .containerBackground(Color(red: 0.008, green: 0.173, blue: 0.133), for: .widget)
+        .noorWidgetBackground()
     }
 }
 
