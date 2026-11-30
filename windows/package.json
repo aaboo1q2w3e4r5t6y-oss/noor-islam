@@ -1,0 +1,39 @@
+{
+  "name": "noor-islam",
+  "productName": "نور الإسلام",
+  "version": "2.5.0",
+  "description": "نور الإسلام — القرآن الكريم ومواقيت الصلاة والقبلة والأذكار",
+  "author": "Noor Al-Islam",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.noor.islam",
+    "productName": "نور الإسلام",
+    "executableName": "NoorIslam",
+    "directories": { "output": "dist", "buildResources": "build" },
+    "files": ["main.js", "preload.js", "build/icon.png"],
+    "extraResources": [
+      { "from": "../web", "to": "web", "filter": ["**/*", "!README.md"] }
+    ],
+    "win": {
+      "target": [{ "target": "nsis", "arch": ["x64"] }],
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "نور الإسلام",
+      "artifactName": "Noor-Islam-Setup.exe"
+    }
+  }
+}

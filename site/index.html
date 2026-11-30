@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>تحميل نور الإسلام</title>
+<meta name="description" content="حمّل تطبيق نور الإسلام على الأندرويد أو الآيفون أو الويندوز: القرآن الكريم ومواقيت الصلاة والقبلة والأذكار.">
+<meta name="theme-color" content="#022c22">
+<link rel="icon" href="app/icons/icon-192.png">
+<link rel="apple-touch-icon" href="app/icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#022c22; --deep:#064e3b; --moss:#0b6a4f; --gold:#d4af37; --gold-soft:#e8cf7a;
+  --ivory:#f4efdf; --mist:#a9cdbd; --line:rgba(212,175,55,.45);
+  --display:"Reem Kufi","Noto Kufi Arabic","Segoe UI",Tahoma,sans-serif;
+  --body:"IBM Plex Sans Arabic","Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  min-height:100vh; background:var(--night); color:var(--ivory); font-family:var(--body);
+  font-size:17px; line-height:1.75;
+  background-image:
+    radial-gradient(60rem 30rem at 50% -8rem, rgba(11,106,79,.55), transparent 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cpath d='M32 4l8 20 20 8-20 8-8 20-8-20-20-8 20-8z' fill='none' stroke='%23d4af37' stroke-opacity='.07' stroke-width='1'/%3E%3C/svg%3E");
+  padding:0 16px max(40px,env(safe-area-inset-bottom));
+}
+.wrap{max-width:1040px;margin:0 auto}
+header{padding:48px 0 8px;text-align:center}
+.logo{width:72px;height:72px;border-radius:18px;border:1px solid var(--line);margin-bottom:18px}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(2rem,6vw,3.4rem);line-height:1.25;color:var(--gold-soft)}
+.lead{max-width:34rem;margin:14px auto 0;color:var(--mist)}
+
+/* ثلاثة محاريب = ثلاثة اختيارات */
+.arches{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:44px 0 12px;align-items:end}
+.arch{
+  position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;
+  min-height:300px;padding:56px 18px 26px;text-align:center;text-decoration:none;color:var(--ivory);
+  border:1.5px solid var(--line);border-radius:50% 50% 18px 18px / 130px 130px 18px 18px;
+  background:linear-gradient(180deg,rgba(6,78,59,.25),rgba(6,78,59,.7));
+  transition:background .2s,border-color .2s,transform .2s;
+}
+.arch:hover,.arch:focus-visible{border-color:var(--gold);transform:translateY(-4px)}
+.arch:focus-visible,.alt a:focus-visible,summary:focus-visible{outline:3px solid var(--gold-soft);outline-offset:4px}
+.arch svg{width:64px;height:64px;margin-bottom:10px;color:var(--gold)}
+.arch .name{font-family:var(--display);font-weight:700;font-size:1.9rem;line-height:1.2}
+.arch .meta{color:var(--mist);font-size:.95rem;min-height:1.7em}
+.arch .go{
+  margin-top:14px;padding:10px 26px;border-radius:999px;background:var(--gold);color:var(--night);
+  font-weight:600;font-size:1.05rem;
+}
+.arch.match{min-height:350px;background:linear-gradient(180deg,var(--moss),var(--deep));border-color:var(--gold);box-shadow:0 0 0 4px rgba(212,175,55,.12)}
+.arch .badge{position:absolute;top:26px;padding:2px 12px;border-radius:999px;background:var(--night);color:var(--gold-soft);font-size:.85rem;border:1px solid var(--line);display:none}
+.arch.match .badge{display:block}
+.arch.off{opacity:.55;pointer-events:none}
+
+.alt{text-align:center;margin:18px 0 0;color:var(--mist);font-size:.98rem}
+.alt a{color:var(--gold-soft)}
+
+h2{font-family:var(--display);font-size:1.6rem;color:var(--gold-soft);margin:56px 0 14px}
+details{border-top:1px solid var(--line);padding:2px 0}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;padding:16px 4px;font-weight:600;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--gold);font-size:1.4rem;line-height:1}
+details[open] summary::after{content:"−"}
+details ol{padding:0 28px 18px 4px;color:#e4ddc6;max-width:44rem}
+details li{margin-bottom:6px}
+details p.note{padding:0 4px 18px;color:var(--mist);max-width:44rem}
+.tip{margin-top:34px;padding:14px 18px;border-radius:12px;background:rgba(212,175,55,.1);border:1px solid var(--line);color:#efe6c4}
+footer{margin-top:44px;text-align:center;color:var(--mist);font-size:.92rem}
+footer a{color:var(--gold-soft)}
+
+@media (max-width:760px){
+  .arches{grid-template-columns:1fr;gap:16px;margin-top:32px}
+  .arch,.arch.match{min-height:0;padding:50px 18px 22px;border-radius:50% 50% 18px 18px / 110px 110px 18px 18px}
+  .arch svg{width:48px;height:48px}
+  .arch.match{order:-1}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img class="logo" src="app/icons/icon-192.png" alt="شعار نور الإسلام" width="72" height="72">
+    <h1>تحب تنزّل نور الإسلام على إيه؟</h1>
+    <p class="lead">القرآن الكريم ومواقيت الصلاة والقبلة والأذكار. اختر جهازك وسيبدأ التحميل فور الضغط.</p>
+  </header>
+
+  <main>
+    <nav class="arches" aria-label="اختيار نظام التشغيل">
+      <a class="arch" id="a-android" data-os="android" href="#">
+        <span class="badge">مناسب لجهازك</span>
+        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 40a20 20 0 0 1 40 0z"/><path d="M22 14l5 8M42 14l-5 8"/><circle cx="25" cy="33" r="1.5" fill="currentColor"/><circle cx="39" cy="33" r="1.5" fill="currentColor"/><path d="M12 46v8M52 46v8"/></svg>
+        <span class="name">أندرويد</span>
+        <span class="meta" data-meta>ملف APK</span>
+        <span class="go">حمّل الآن</span>
+      </a>
+      <a class="arch" id="a-ios" data-os="ios" href="#">
+        <span class="badge">مناسب لجهازك</span>
+        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="18" y="6" width="28" height="52" rx="6"/><path d="M28 12h8M29 52h6"/></svg>
+        <span class="name">آيفون</span>
+        <span class="meta" data-meta>ملف IPA</span>
+        <span class="go">حمّل الآن</span>
+      </a>
+      <a class="arch" id="a-windows" data-os="windows" href="#">
+        <span class="badge">مناسب لجهازك</span>
+        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="10" width="52" height="34" rx="4"/><path d="M22 54h20M32 44v10"/></svg>
+        <span class="name">ويندوز</span>
+        <span class="meta" data-meta>ملف EXE</span>
+        <span class="go">حمّل الآن</span>
+      </a>
+    </nav>
+
+    <p class="alt" id="ios-alt">على الآيفون الأسهل بدون ملف: <a href="app/">افتح النسخة الويب</a> ثم أضفها إلى الشاشة الرئيسية (الخطوات بالأسفل).</p>
+
+    <h2>بعد التحميل</h2>
+    <details id="d-android">
+      <summary>أندرويد: كيف أثبّت الملف؟</summary>
+      <ol>
+        <li>افتح الرابط من متصفح Chrome، وليس من داخل واتساب أو فيسبوك.</li>
+        <li>لو ظهرت رسالة «هذا النوع من الملفات قد يضر جهازك» اضغط «تنزيل على أي حال».</li>
+        <li>افتح الملف من الإشعارات أو من «التنزيلات».</li>
+        <li>عند طلب الإذن اضغط «الإعدادات» ثم فعّل «السماح من هذا المصدر» وارجع واضغط «تثبيت».</li>
+        <li>لو ظهر تنبيه Play Protect اضغط «مزيد من التفاصيل» ثم «التثبيت على أي حال».</li>
+      </ol>
+    </details>
+    <details id="d-ios">
+      <summary>آيفون: كيف أستخدم التطبيق؟</summary>
+      <p class="note">آبل لا تسمح بتثبيت ملف IPA بمجرد الضغط عليه إلا إذا كان موقّعاً من حساب مطوّر. لذلك عندك طريقتان:</p>
+      <ol>
+        <li><b>الأسهل:</b> افتح <a href="app/" style="color:var(--gold-soft)">النسخة الويب</a> من Safari ← زر المشاركة ← «إضافة إلى الشاشة الرئيسية» ← افتحه من الأيقونة، ثم فعّل الإشعارات من «مركز الصلاحيات». (iOS 16.4 أو أحدث)</li>
+        <li><b>بملف IPA:</b> ثبّته عبر AltStore أو Sideloadly من جهاز كمبيوتر، وسيطلب منك Apple ID وتجدد صلاحيته كل 7 أيام.</li>
+      </ol>
+    </details>
+    <details id="d-windows">
+      <summary>ويندوز: كيف أثبّت البرنامج؟</summary>
+      <ol>
+        <li>شغّل الملف الذي نزل (Noor-Islam-Setup.exe) ويثبّت نفسه ويضع أيقونة على سطح المكتب.</li>
+        <li>لو ظهرت شاشة «Windows protected your PC» اضغط «More info» ثم «Run anyway».</li>
+        <li>إغلاق النافذة يُبقي البرنامج في شريط المهام بجانب الساعة لتصلك تنبيهات الصلاة. للخروج الكامل: كليك يمين على الأيقونة ثم «خروج».</li>
+      </ol>
+    </details>
+
+    <p class="tip">لا يظهر لك التحميل؟ انسخ الرابط وافتحه في المتصفح الرئيسي في جهازك، ولو لم يبدأ التحميل انتظر دقيقة لأن الإصدار قد يكون ما زال يُجهَّز.</p>
+  </main>
+
+  <footer>
+    <a href="app/">فتح التطبيق على الويب مباشرة</a>
+    <span id="ver"></span>
+  </footer>
+</div>
+
+<script>
+(function(){
+  // يستنتج اسم الحساب والمستودع من عنوان الصفحة (user.github.io/repo/) فلا حاجة لتعديل أي شيء
+  var FALLBACK={owner:"aaboo1q2w3e4r5t6y-oss",repo:"noor-islam"};
+  var h=location.hostname, p=location.pathname.split("/").filter(Boolean);
+  var owner=/\.github\.io$/.test(h)?h.split(".")[0]:FALLBACK.owner;
+  var repo=/\.github\.io$/.test(h)&&p[0]?p[0]:FALLBACK.repo;
+  var base="https://github.com/"+owner+"/"+repo+"/releases/latest/download/";
+  var FILES={android:"Noor-Islam.apk",ios:"Noor-Islam-iOS-unsigned.ipa",windows:"Noor-Islam-Setup.exe"};
+  Object.keys(FILES).forEach(function(k){
+    var a=document.getElementById("a-"+k);a.href=base+FILES[k];a.setAttribute("download",FILES[k]);
+  });
+
+  // اكتشاف الجهاز لإبراز الاختيار المناسب
+  var ua=navigator.userAgent,os="";
+  if(/android/i.test(ua))os="android";
+  else if(/iphone|ipad|ipod/i.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1))os="ios";
+  else if(/windows/i.test(ua))os="windows";
+  if(os){
+    document.getElementById("a-"+os).classList.add("match");
+    var d=document.getElementById("d-"+os);if(d)d.open=true;
+  }
+
+  // عرض رقم الإصدار والأحجام من آخر Release (إن وُجد)
+  fetch("https://api.github.com/repos/"+owner+"/"+repo+"/releases/latest").then(function(r){
+    if(!r.ok)throw 0;return r.json();
+  }).then(function(rel){
+    document.getElementById("ver").textContent=" • الإصدار "+rel.tag_name;
+    var seen={};
+    (rel.assets||[]).forEach(function(a){
+      Object.keys(FILES).forEach(function(k){
+        if(a.name===FILES[k]){
+          seen[k]=1;
+          var el=document.querySelector("#a-"+k+" [data-meta]");
+          el.textContent=FILES[k].split(".").pop().toUpperCase()+" • "+(a.size/1048576).toFixed(0)+" ميجابايت";
+        }
+      });
+    });
+    Object.keys(FILES).forEach(function(k){
+      if(!seen[k]){var el=document.getElementById("a-"+k);el.classList.add("off");el.querySelector("[data-meta]").textContent="غير متاح في هذا الإصدار";}
+    });
+  }).catch(function(){});
+})();
+</script>
+</body>
+</html>
