@@ -79,4 +79,33 @@ jobs:
       - name: Build unsigned
         working-directory: ios
         run: |
-          xcodebuild -project NoorIslam.xcodeproj -scheme NoorIslam -configuration
+          xcodebuild -project NoorIslam.xcodeproj -scheme NoorIslam -configuration Release \
+            -destination 'generic/platform=iOS' -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            build
+      - name: Package IPA
+        working-directory: ios
+        run: |
+          APP=$(find build/Build/Products -maxdepth 2 -name 'NoorIslam.app' | head -1)
+          test -n "$APP"
+          rm -rf Payload && mkdir Payload && cp -R "$APP" Payload/
+          zip -qry Noor-Islam-iOS-unsigned.ipa Payload
+          ls -la Noor-Islam-iOS-unsigned.ipa
+      - uses: actions/upload-artifact@v4
+        with: { name: noor-ios, path: ios/Noor-Islam-iOS-unsigned.ipa, if-no-files-found: error }
+
+  release:
+    needs: [android, windows, ios]
+    if: ${{ always() && (needs.android.result == 'success' || needs.windows.result == 'success' || needs.ios.result == 'success') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: dist, pattern: 'noor-*', merge-multiple: true }
+      - run: ls -la dist
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ env.TAG }}
+          name: Noor Islam ${{ env.TAG }}
+          files: dist/*
+          make_latest: true
+          fail_on_unmatched_files: false
